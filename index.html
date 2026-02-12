@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Valentine ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ff6a88, #ff99ac);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 15px;
+            font-size: 28px;
+        }
+
+        #scoreBoard {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        #basket {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 55px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+        }
+
+        .floating {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        #endScreen {
+            position: absolute;
+            top: 20%;
+            width: 100%;
+            display: none;
+            font-size: 24px;
+            padding: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: white;
+            color: #ff4d6d;
+            margin: 10px;
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💘 Catch My Heart 💘</h1>
+<div id="scoreBoard">Score: 0 | Time: 30</div>
+
+<div id="basket">💖</div>
+<div id="endScreen"></div>
+
+<script>
+    // 💌 CUSTOMIZE HERE
+    const herName = "NESA";
+    const yourName = "Adrian";
+    const loveMessage = "From the moment I met you, my heart chose you forever.";
+
+    let score = 0;
+    let timeLeft = 30;
+    const basket = document.getElementById("basket");
+    const scoreBoard = document.getElementById("scoreBoard");
+    const endScreen = document.getElementById("endScreen");
+
+    document.addEventListener("mousemove", (e) => {
+        basket.style.left = e.clientX + "px";
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "0px";
+        document.body.appendChild(heart);
+
+        let fall = setInterval(() => {
+            heart.style.top = heart.offsetTop + 5 + "px";
+
+            if (
+                heart.offsetTop > window.innerHeight - 120 &&
+                heart.offsetLeft > basket.offsetLeft - 40 &&
+                heart.offsetLeft < basket.offsetLeft + 40
+            ) {
+                score++;
+                scoreBoard.innerHTML = "Score: " + score + " | Time: " + timeLeft;
+                heart.remove();
+                clearInterval(fall);
+            }
+
+            if (heart.offsetTop > window.innerHeight) {
+                heart.remove();
+                clearInterval(fall);
+            }
+        }, 20);
+    }
+
+    let heartInterval = setInterval(createHeart, 700);
+
+    let timer = setInterval(() => {
+        timeLeft--;
+        scoreBoard.innerHTML = "Score: " + score + " | Time: " + timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            clearInterval(heartInterval);
+            showProposal();
+        }
+    }, 1000);
+
+    function showProposal() {
+        endScreen.style.display = "block";
+        endScreen.innerHTML = `
+            💖 ${CURLY PEARL}, you caught ${score} pieces of my heart! 💖 <br><br>
+            ${loveMessage} <br><br>
+            <h2>Will You Be My Valentine nesooo💃? 💍</h2>
+            <button onclick="sayYes()">Yes 💕</button>
+            <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+        `;
+    }
+
+    function sayYes() {
+        endScreen.innerHTML = `
+            🌹 Yayy wat other option u have lol! 🌹 <br><br>
+            I promise to cherish you always, ${NESA}. ❤️ <br><br>
+            Forever yours, <br>
+            ${ADRIAN} 💖
+            <br><br>
+            <button onclick="location.reload()">Play Again 💕</button>
+        `;
+    }
+
+    function moveNo() {
+        const noBtn = document.getElementById("noBtn");
+        noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    }
+
+    function floatingHearts() {
+        const float = document.createElement("div");
+        float.classList.add("floating");
+        float.innerHTML = "💕";
+        float.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(float);
+
+        setTimeout(() => {
+            float.remove();
+        }, 6000);
+    }
+
+    setInterval(floatingHearts, 800);
+</script>
+
+</body>
+</html>
